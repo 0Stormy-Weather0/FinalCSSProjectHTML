@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eeeae1">
+  <meta name="description" content="Fire Storm Hilliard — a personal portfolio exploring software development, IT, cybersecurity, and mechanical work.">
+  <title>Fire Storm Hilliard | Personal Portfolio</title>
+
+  <!-- Distinctive display typography paired with readable body and technical labels. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* Theme variables keep the industrial, editorial palette consistent. */
+    :root {
+      --paper: #eeeae1;
+      --ink: #232920;
+      --muted: #60665b;
+      --accent: #b83b16;
+      --line: #c4c7b9;
+      --light: #faf8f1;
+      --display: "Barlow Condensed", sans-serif;
+      --body: "DM Sans", sans-serif;
+      --mono: "IBM Plex Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--body);
+      background-color: var(--paper);
+      /* A self-contained SVG background image: no external image dependency. */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M72 0H0V72' fill='none' stroke='%23c4c7b9' stroke-opacity='.24'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+    p { margin: 0 0 1rem; font-size: 1rem; }
+    h1, h2, h3 { font-family: var(--display); line-height: .95; margin: 0; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+    }
+    ::selection { background: var(--accent); color: var(--light); }
+    .wrap { width: min(90%, 1320px); margin-inline: auto; }
+    .eyebrow { font: 500 .72rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .highlight { color: var(--accent); }
+    .skip-link {
+      position: absolute; top: -5rem; left: 1rem;
+      padding: .8rem; background: var(--light); z-index: 100;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Sticky header and Flexbox navigation. */
+    #main-header {
+      position: sticky; top: 0; z-index: 20;
+      background: #eeeae1ed;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      min-height: 82px; display: flex;
+      align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand { text-decoration: none; display: flex; align-items: center; gap: .8rem; }
+    .brand-mark {
+      width: 34px; height: 34px; background: var(--accent); color: var(--light);
+      display: grid; place-items: center; font: 700 1.5rem var(--display);
+      transform: rotate(-6deg);
+    }
+    .brand-name { font: 600 .8rem var(--mono); letter-spacing: .02em; }
+    nav { display: flex; flex-wrap: wrap; gap: clamp(.8rem, 2.8vw, 2.5rem); }
+    nav a {
+      position: relative; text-decoration: none;
+      font-size: .82rem; font-weight: 600; padding-block: .5rem;
+      transition: color .2s;
+    }
+    nav a::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 100%; height: 2px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left; transition: transform .2s;
+    }
+    nav a:hover { color: var(--accent); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    .hero { padding-top: clamp(3rem, 6vw, 6rem); }
+    .hero-top { display: flex; justify-content: space-between; gap: 1rem; }
+    .hero-top .eyebrow:last-child { color: var(--muted); }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem;
+      align-items: center; padding-block: 2.5rem 3.5rem;
+    }
+    h1 {
+      font-size: clamp(5.2rem, 11.7vw, 10.8rem);
+      font-weight: 700; letter-spacing: -.025em; text-transform: uppercase;
+    }
+    h1 span { display: block; }
+    .hero-copy { max-width: 27rem; margin-top: 1.7rem; color: var(--muted); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: space-between;
+      gap: 2rem; background: var(--ink); color: var(--light);
+      text-decoration: none; padding: .95rem 1.25rem; font-size: .85rem; font-weight: 600;
+      border: 1px solid var(--ink); transition: background .2s, transform .2s;
+    }
+    .button:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+    .button:active { transform: translateY(0); }
+    .button span { font-size: 1.3rem; }
+
+    /* Original technical illustration: concentric assembly with blueprint details. */
+    .blueprint { position: relative; aspect-ratio: 1; width: 100%; max-width: 490px; margin-inline: auto; }
+    .blueprint svg { width: 100%; height: 100%; overflow: visible; }
+    .blueprint::before {
+      content: "SYSTEMS THINKING / HUMAN BUILT";
+      position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%);
+      white-space: nowrap; font: .6rem var(--mono); letter-spacing: .12em; color: var(--muted);
+    }
+    .rotor { transform-origin: 250px 250px; animation: rotate 65s linear infinite; }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    .hero-strip {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 1.1rem 0; border-block: 1px solid var(--line);
+      font: .7rem var(--mono); text-transform: uppercase; letter-spacing: .04em;
+    }
+
+    .section { padding-block: clamp(4rem, 7vw, 7rem); }
+    .section-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; }
+    .section-label { display: flex; align-items: baseline; gap: 1rem; }
+    .section-label .number { color: var(--accent); font: .8rem var(--mono); }
+    h2 { font-size: clamp(2.8rem, 5vw, 4.5rem); text-transform: uppercase; font-weight: 600; }
+    .about-lead { font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.4; letter-spacing: -.035em; max-width: 44rem; }
+    .about-detail { color: var(--muted); max-width: 37rem; margin-top: 1.5rem; }
+    #skills { border-block: 1px solid var(--line); }
+    .skills-list { list-style: none; margin: 0; padding: 0; }
+    .skill-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1.2rem 0; border-bottom: 1px solid var(--line);
+      transition: padding .25s, color .25s;
+    }
+    .skill-item:first-child { padding-top: 0; }
+    .skill-item:last-child { border-bottom: 0; }
+    .skill-item:hover { color: var(--accent); padding-left: .6rem; }
+    .skill-name { font: 500 clamp(1.6rem, 3vw, 2.3rem) var(--display); }
+    .skill-tag { font: .65rem var(--mono); text-align: right; color: var(--muted); text-transform: uppercase; }
+
+    .projects-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.5rem; }
+    .projects-heading p { color: var(--muted); max-width: 22rem; font-size: .9rem; margin: 0; }
+    .project-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .project-visual {
+      height: 260px; position: relative; overflow: hidden;
+      background: #d7dace; display: grid; place-items: center; border: 1px solid var(--line);
+    }
+    .terminal { width: 78%; padding: 1.4rem; background: var(--ink); color: #e4e8d7; transform: rotate(-3deg); box-shadow: 12px 12px 0 #b5bbaa; transition: transform .3s; }
+    .terminal-top { font: .65rem var(--mono); color: #adb9a0; border-bottom: 1px solid #59634f; padding-bottom: .8rem; margin-bottom: 1rem; }
+    .terminal code { font: .8rem/1.9 var(--mono); }
+    .terminal .code-accent { color: #ed9d75; }
+    article:hover .terminal { transform: rotate(0deg) translateY(-5px); }
+    .mechanical { background: #d8c6b6; }
+    .gear {
+      width: 150px; height: 150px; border: 24px dashed var(--accent); border-radius: 50%;
+      outline: 1px solid var(--accent); outline-offset: 16px; position: relative;
+      transition: transform .6s;
+    }
+    .gear::after { content: ""; position: absolute; inset: 23px; border: 2px solid var(--accent); border-radius: 50%; }
+    article:hover .gear { transform: rotate(45deg); }
+    .visual-label { position: absolute; bottom: 1rem; left: 1rem; font: .65rem var(--mono); letter-spacing: .08em; }
+    .project-info { padding-top: 1.1rem; }
+    .project-info h3 { font-size: 2rem; margin: .6rem 0; font-weight: 600; }
+    .project-info p { color: var(--muted); font-size: .9rem; max-width: 32rem; }
+
+    #contact { background: var(--ink); color: var(--paper); }
+    .contact-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: end; }
+    #contact h2 { font-size: clamp(4rem, 8vw, 7rem); margin-top: 1.5rem; }
+    .contact-detail p { color: #c1c8b8; }
+    .email { display: inline-block; font-size: clamp(.95rem, 2vw, 1.4rem); text-underline-offset: .5rem; text-decoration-thickness: 1px; overflow-wrap: anywhere; transition: color .2s; }
+    .email:hover { color: #f1a37b; }
+    footer { background: var(--ink); color: #b7beaf; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid #495141; padding-block: 1.5rem; font: .65rem var(--mono); }
+    footer a { text-underline-offset: 4px; }
+
+    .reveal { animation: rise .8s both; }
+    .delay-1 { animation-delay: .12s; }
+    .delay-2 { animation-delay: .24s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 760px) {
+      .header-inner { min-height: 90px; flex-direction: column; justify-content: center; gap: .3rem; padding-block: .7rem; }
+      nav { gap: 1.5rem; }
+      .hero-top .eyebrow:last-child { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 1rem; }
+      h1 { font-size: clamp(5rem, 18vw, 8rem); }
+      .blueprint { max-width: 350px; }
+      .hero-strip { flex-wrap: wrap; font-size: .6rem; }
+      .section-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.2rem; }
+      .projects-heading { align-items: start; flex-direction: column; }
+      .project-list { grid-template-columns: 1fr; }
+      .footer-inner { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header id="main-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Fire Storm Hilliard home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">FIRE STORM HILLIARD</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero combines personal identity with an original inline SVG illustration. -->
+    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+      <div class="hero-top reveal">
+        <span class="eyebrow">Personal portfolio / Technical &amp; hands-on</span>
+        <span class="eyebrow">Curiosity is the starting point.</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-title" class="reveal delay-1"><span>Fire Storm</span><span class="highlight">Hilliard.</span></h1>
+          <p class="hero-copy reveal delay-2">From lines of code to hands-on mechanical work, I’m interested in what makes things work—and how to make them better.</p>
+          <a class="button reveal delay-2" href="#skills">Explore my skill set <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="blueprint reveal delay-2">
+          <svg viewBox="0 0 500 500" role="img" aria-labelledby="blueprint-title">
+            <title id="blueprint-title">Technical drawing of a mechanical assembly connecting software and hardware</title>
+            <g fill="none" stroke="#939b86" stroke-width="1">
+              <path d="M250 25V475M25 250H475" stroke-dasharray="4 7"/>
+              <circle cx="250" cy="250" r="197"/>
+              <circle cx="250" cy="250" r="179" stroke-dasharray="2 8"/>
+              <path d="M45 80H125M45 80V160M455 340V420H375M75 415L425 65"/>
+              <path d="M70 55H430M70 48V62M430 48V62"/>
+            </g>
+            <g class="rotor" fill="none" stroke="#232920">
+              <circle cx="250" cy="250" r="143" stroke-width="32" stroke-dasharray="20 12"/>
+              <circle cx="250" cy="250" r="120" stroke-width="2"/>
+              <circle cx="250" cy="250" r="96" stroke-width="1"/>
+              <path d="M250 155L277 213L345 250L277 277L250 345L223 277L155 250L223 223Z" fill="#d3d7c9" stroke-width="2"/>
+              <circle cx="250" cy="250" r="40" fill="#eeeae1" stroke-width="2"/>
+              <circle cx="250" cy="250" r="17" fill="#b83b16" stroke="#b83b16"/>
+            </g>
+            <g fill="none" stroke="#b83b16" stroke-width="1.5">
+              <path d="M291 250H399L434 215H470"/>
+              <circle cx="291" cy="250" r="4" fill="#b83b16"/>
+              <path d="M190 329L124 395H35"/>
+            </g>
+            <g fill="#60665b" font-family="IBM Plex Mono, monospace" font-size="10">
+              <text x="210" y="43">ASSEMBLY / 01</text>
+              <text x="374" y="205">BUILD. REFINE.</text>
+              <text x="35" y="412">CODE × CRAFT</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <span>01 / Software</span>
+        <span>02 / IT &amp; security</span>
+        <span>03 / Mechanical systems</span>
+        <span aria-hidden="true">Scroll to explore ↓</span>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <div class="section-grid">
+        <div class="section-label"><span class="number">01</span><h2 id="about-title">About me</h2></div>
+        <div>
+          <p class="about-lead">A technical mindset.<br>A hands-on approach.<br><span class="highlight">Always something to learn.</span></p>
+          <p class="about-detail">I’m Fire Storm Hilliard. My interests bring together software development, IT fundamentals, cybersecurity, networking, and mechanical work. I enjoy exploring systems, solving practical problems, and developing skills that connect the digital world with the physical one.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap section-grid">
+        <div>
+          <div class="section-label"><span class="number">02</span><h2 id="skills-title">My toolkit</h2></div>
+          <p class="about-detail">Skills and interests that shape how I approach a challenge.</p>
+        </div>
+        <!-- An unordered list keeps the skills meaningful without visual card clutter. -->
+        <ul class="skills-list">
+          <li class="skill-item"><span class="skill-name">Software Development</span><span class="skill-tag">Code &amp; problem-solving</span></li>
+          <li class="skill-item"><span class="skill-name">CompTIA A+</span><span class="skill-tag">IT fundamentals</span></li>
+          <li class="skill-item"><span class="skill-name">CompTIA SEC+</span><span class="skill-tag">Security</span></li>
+          <li class="skill-item"><span class="skill-name">CompTIA NET+</span><span class="skill-tag">Networking</span></li>
+          <li class="skill-item"><span class="skill-name">Mechanic Work</span><span class="skill-tag">Hands-on systems</span></li>
+          <li class="skill-item"><span class="skill-name">Aircraft Mechanic</span><span class="skill-tag">Aviation &amp; precision</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="projects-heading">
+        <div class="section-label"><span class="number">03</span><h2 id="projects-title">On the workbench</h2></div>
+        <p>A space for future work. These project concepts reflect the areas I’d like to explore, not completed projects.</p>
+      </div>
+      <div class="project-list">
+        <article>
+          <div class="project-visual" aria-hidden="true">
+            <div class="terminal">
+              <div class="terminal-top">~/workbench / software</div>
+              <code><span class="code-accent">function</span> buildSomething() {<br>&nbsp; learn();<br>&nbsp; test();<br>&nbsp; <span class="code-accent">return</span> improve();<br>}</code>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="eyebrow highlight">Concept / Software development</span>
+            <h3>From idea to useful tool</h3>
+            <p>Exploring small applications that turn everyday problems into opportunities to learn, build, and refine.</p>
+          </div>
+        </article>
+        <article>
+          <div class="project-visual mechanical" aria-hidden="true">
+            <div class="gear"></div>
+            <span class="visual-label">INSPECT → UNDERSTAND → REFINE</span>
+          </div>
+          <div class="project-info">
+            <span class="eyebrow highlight">Concept / Mechanical systems</span>
+            <h3>Understanding the moving parts</h3>
+            <p>A future space for documenting mechanical learning, system diagrams, and hands-on problem-solving.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <span class="eyebrow">04 / Start a conversation</span>
+          <h2 id="contact-title">Let’s talk<br>possibilities.</h2>
+        </div>
+        <div class="contact-detail">
+          <p>Have a question or an idea to share?<br>You can reach me by email.</p>
+          <a class="email" href="mailto:Noneyourbusiness@gmail.com">Noneyourbusiness@gmail.com ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Fire Storm Hilliard</span>
+      <span>Built with curiosity. Refined with purpose.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Keep the portfolio's copyright date current without external dependencies.
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
